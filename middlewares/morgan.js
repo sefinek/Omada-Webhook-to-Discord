@@ -1,7 +1,5 @@
 const morgan = require('morgan');
 
-const isDevelopment = process.env.NODE_ENV === 'development';
+morgan.token('route', req => typeof req.route?.path === 'string' ? req.route.path : '-');
 
-const requestLine = morgan.compile(`[:status :method :response-time ms] :url - :user-agent${isDevelopment ? ' :remote-addr' : ''}`);
-
-module.exports = morgan((tokens, req, res) => isDevelopment ? `${requestLine(tokens, req, res)} ${JSON.stringify(req.body)}` : requestLine(tokens, req, res));
+module.exports = morgan('[:status :method :response-time ms] :route :user-agent :remote-addr ":referrer"');
