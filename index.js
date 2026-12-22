@@ -6,10 +6,10 @@ const { name, version } = require('./package.json');
 
 // Middleware imports
 const helmet = require('helmet');
-const timeout = require('./middlewares/timeout.js');
-const logger = require('./middlewares/morgan.js');
-const limiter = require('./middlewares/ratelimit.js');
-const { notFound, internalError } = require('./middlewares/errors.js');
+const timeout = require('./middleware/timeout.js');
+const logger = require('./middleware/morgan.js');
+const limiter = require('./middleware/ratelimit.js');
+const { notFound, internalError } = require('./middleware/errors.js');
 
 // Network interfaces
 const port = process.env.PORT;
