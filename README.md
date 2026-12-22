@@ -16,6 +16,25 @@ An easy script for integrating Discord Webhooks with the Omada Controller. It al
 git clone https://github.com/sefinek/Omada-Webhook-to-Discord.git
 ```
 
+## Docker
+1. Create your configuration from the template:
+   ```bash
+   cp .env.default .env
+   ```
+   Then edit `.env` and fill in `SHARD_SECRET`, `DISCORD_WEBHOOK_URL`, etc.
+2. Build and start the container:
+   ```bash
+   docker compose up -d
+   ```
+3. View logs:
+   ```bash
+   docker compose logs -f
+   ```
+4. Stop the container:
+   ```bash
+   docker compose down
+   ```
+
 ## Endpoint
 After running this script, webhooks from your controller should be directed to this endpoint:
 ```

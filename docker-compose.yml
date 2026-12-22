@@ -1,0 +1,10 @@
+services:
+  omada-webhook:
+    build: .
+    image: omada-webhook-to-discord
+    container_name: omada-webhook-to-discord
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - '${PORT:-8080}:${PORT:-8080}'
