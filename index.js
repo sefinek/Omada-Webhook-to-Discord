@@ -26,7 +26,7 @@ app.use(helmet());
 app.use(express.json({ limit: '4kb' }));
 app.use(logger);
 app.use(limiter);
-app.use(timeout());
+app.use(timeout({ ms: 35000, onTimeout: (req, res) => res.status(503).json({ success: false, status: 503, message: 'Service Unavailable' }) }));
 
 
 const MainRouter = require('./routes/Index.js');
